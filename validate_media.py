@@ -41,6 +41,13 @@ for page in sorted((ROOT/'dist').rglob('*.html')):
         if tag=='a' and 'static.wixstatic.com' in attrs.get('href',''):
             issues.append(f'{name}: full-size photograph still depends on Wix')
 
+# A curated local portrait/logo is equivalent to its R2 original for preservation.
+all_html='\n'.join(p.read_text() for p in (ROOT/'dist').rglob('*.html'))
+local_equivalents=dict(CONFIG['logos'])
+for filename,key in CONFIG['portraits'].items():
+    local_equivalents['assets/leadership/'+Path(filename).stem+'.webp']=key
+for local,key in local_equivalents.items():
+    if '/'+local in all_html and (ROOT/'dist'/local).exists(): used.add(key)
 configured=set(CONFIG['videos'].values())
 configured.update(CONFIG['portraits'].values())
 configured.update(CONFIG['logos'].values())

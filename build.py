@@ -170,3 +170,7 @@ write('design-notes/index.html','Concept review & Wix handoff','Sitemap, design 
 print('Built',len(list(DIST.rglob('*.html'))),'pages')
 from launch_ready import finalise as prepare_launch
 prepare_launch(globals())
+
+# November 2026 enhancement: source templates + generated output remain aligned.
+from redesign_2026 import finalise as finalise_redesign
+finalise_redesign()

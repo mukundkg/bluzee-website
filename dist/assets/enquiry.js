@@ -50,7 +50,7 @@
     fields.disabled = on;
     submit.disabled = on;
     form.setAttribute('aria-busy', String(on));
-    submit.textContent = on ? 'Sending…' : 'Send enquiry ↗';
+    submit.textContent = on ? 'Sending…' : 'Send enquiry';
   };
   form.addEventListener('submit', async event => {
     if (nativeVerification) return;
