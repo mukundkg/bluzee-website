@@ -34,7 +34,7 @@ def absolute_links(html,path):
 
 
 def scoped_css():
-    paths=['styles.css','cinematic-v8.css','horizon-v9.css','distinct-v10.css','r2-media.css','purpose.css','media-experience.css','enquiry.css']
+    paths=['styles.css','cinematic-v8.css','horizon-v9.css','distinct-v10.css','r2-media.css','purpose.css','media-experience.css','enquiry.css','legacy.css']
     output=[]
     def rules(items):
         out=[]
@@ -91,6 +91,37 @@ def legacy_main(soup,path):
         el['class']=[c for c in el.get('class',[]) if c not in ['reveal','v8-enter','v9-enter']]
     # Retain the real content and resources. Presentation only; no invented claims.
     for el in main.select('a.btn .arrow,button .arrow'):el.decompose()
+    # Recompose supporting pages without changing their approved wording or links.
+    if path=='sap-capabilities/index.html':
+        copy=main.select_one('.legacy-copy')
+        if copy:
+            groups=[]
+            for heading in list(copy.find_all('h2',recursive=False)):
+                block=BeautifulSoup('<div class="sap-block"></div>','html.parser').div
+                node=heading.next_sibling
+                block.append(heading.extract())
+                while node is not None and getattr(node,'name',None)!='h2':
+                    following=node.next_sibling
+                    block.append(node.extract())
+                    node=following
+                groups.append(block)
+            if len(groups)==4:
+                images=list(groups[2].select('.legacy-gallery img'))
+                copy.clear()
+                copy['class']=['wrap','legacy-copy','sap-layout']
+                for block,kind in zip(groups,['sap-intro','sap-model','sap-ecosystem','sap-download']):
+                    block['class']=['sap-block',kind]
+                    copy.append(block)
+                if images:
+                    visual=BeautifulSoup('<figure class="sap-lead-visual"></figure>','html.parser').figure
+                    visual.append(images[0].extract())
+                    groups[0].insert_after(visual)
+    if path=='team-4/index.html':
+        grid=main.select_one('.legacy-industry-grid')
+        if grid:
+            for n,card in enumerate(grid.find_all('article',recursive=False),1):
+                card['class']=['industry-tile']
+                card['data-sector']=f'{n:02d}'
     body=f'{newhero}<div id="legacy-content">{main.decode_contents()}</div>'
     if path=='products/dealtailor/index.html':body=newhero+video_section()+f'<div id="legacy-content">{main.decode_contents()}</div>'
     return body+'\n'+(SOURCE/'partials/cta.html').read_text()
@@ -101,6 +132,7 @@ def finalise():
     shutil.copytree(SOURCE/'vendor',assets/'vendor',dirs_exist_ok=True)
     (assets/'site.css').write_text((SOURCE/'styles.css').read_text()+'\n'+(SOURCE/'refinements.css').read_text())
     (assets/'site.js').write_text((SOURCE/'main.js').read_text()+'\n'+(SOURCE/'enhancements.js').read_text())
+    shutil.copy2(SOURCE/'layout.css',assets/'layout.css')
     scoped_css()
     mapping={'index.html':'home','about/index.html':'about','offerings/index.html':'offerings','events/index.html':'events','testimonials/index.html':'testimonials','contact/index.html':'contact'}
     layout=(SOURCE/'layout.html').read_text()
@@ -122,6 +154,7 @@ def finalise():
         else:key='offerings' if rel.startswith(('products/','services/')) else '';body=legacy_main(original,rel)
         html=layout.replace('{{title}}',escape(title)).replace('{{desc}}',escape(desc,quote=True)).replace('{{seo}}','\n'.join(seo)).replace('{{main}}',body).replace('{{label}}',mapping.get(rel,'Bluzee').title())
         html=html.replace('</head>','<link rel="stylesheet" href="/assets/redesign/legacy.css">\n</head>') if rel not in mapping else html
+        html=html.replace('</head>','<link rel="stylesheet" href="/assets/redesign/layout.css">\n</head>')
         if rel=='contact/index.html':html=html.replace('</body>','<script src="/assets/enquiry.js" defer></script></body>')
         soup=BeautifulSoup(html,'html.parser')
         for a in soup.select('[data-nav]'):

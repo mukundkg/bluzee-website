@@ -1,0 +1,179 @@
+BLUZEE WEBSITE — IMAGE AND LAYOUT REPAIR
+28 November 2026
+
+START HERE
+The redesigned website is already live. This package repairs its image layouts.
+It does not publish anything until you merge your new review branch into main.
+Use the small Apply_Layout_Update.py file to update your existing repository.
+Keep the full ZIP as your source/build backup. You do not need to copy the whole
+ZIP into your repository or create a new Cloudflare project.
+
+WHAT YOU NEED
+- GitHub Desktop signed into the GitHub account that owns mukundkg/bluzee-website.
+- The local bluzee-website repository on your laptop.
+- Python 3 (the same 'py -3' command used for the previous update).
+- Access to your Cloudflare account and any required two-factor code.
+- Formspree access only if you want to verify a test enquiry later.
+Namecheap, DNS and email settings do not need changes for this repair.
+The updater needs no passwords, API keys or internet connection.
+
+1. UPDATE YOUR LOCAL MAIN BRANCH
+Open GitHub Desktop. Select Current repository: bluzee-website.
+If Changes contains unrelated work, preserve/commit it on its own branch before
+switching branches; do not discard it to install this update.
+Select Current branch > main. Click Fetch origin, then Pull origin if offered.
+Wait until it finishes. You should see No local changes.
+This release is based on main commit 37b0f863a45db93e76f92084a124613c0b3f3215.
+The updater checks file content and refuses to overwrite unexpected newer edits.
+
+2. CREATE A FRESH REVIEW BRANCH
+In GitHub Desktop, choose Branch > New branch.
+Name it: fix/layout-images-nov-2026
+Create it from main. Confirm Current branch displays this new branch.
+If that exact branch already exists from an earlier attempt, select it only if
+it is your branch for this repair; otherwise use fix/layout-images-nov-2026-v2.
+The updater will refuse to modify main, master or production directly.
+
+3. COPY YOUR REPOSITORY FOLDER PATH
+In GitHub Desktop choose Repository > Show in Explorer.
+In that File Explorer window press Alt+D to select its folder address.
+Press Ctrl+C to copy the path. This is the repository folder, not a GitHub URL.
+Keep the path available for step 5.
+
+4. OPEN POWERSHELL IN THE DOWNLOAD FOLDER
+Save Apply_Layout_Update.py on your laptop, for example in Downloads.
+If using the full ZIP, right-click it > Extract All first. The updater is in the
+extracted package's top folder, beside the instructions and website folder.
+Open the folder CONTAINING Apply_Layout_Update.py in File Explorer.
+Click File Explorer's address bar (Alt+D), type powershell and press Enter.
+A PowerShell window opens in that folder. You do not open the Python file in
+Notepad, double-click it or paste commands into the Python interpreter.
+
+5. APPLY THE UPDATE LOCALLY
+Paste the following line into PowerShell and press Enter:
+
+$bluzeeRepo = Read-Host "Paste your bluzee-website repository folder path"
+
+At the prompt, paste the repository path from step 3 and press Enter.
+Then run:
+
+py -3 .\Apply_Layout_Update.py "$bluzeeRepo"
+
+The script checks every affected file before changing anything, accepts normal
+Windows CRLF line endings, creates a timestamped original-file backup next to
+itself, applies the changes, and verifies the result. It does not commit, push,
+submit a form or deploy the website.
+Expected final message: Update applied locally. Verified ... file changes.
+Keep the Bluzee_Layout_Backup_... folder until the new live site is confirmed.
+If the script says STOP / files differ, do not force or manually overwrite them.
+Keep the files and share the full message so the differences can be reconciled.
+If it says already installed, simply continue to GitHub Desktop.
+
+6. COMMIT AND PUBLISH THE REVIEW BRANCH
+Return to GitHub Desktop. Confirm Current branch is the new fix branch.
+Review the Changes list. Red lines show old code; green lines show new code.
+Enter this Summary:
+Fix image proportions and responsive page layouts
+Click Commit to fix/layout-images-nov-2026 (or your equivalent branch name).
+Click Publish branch if offered, otherwise Push origin.
+The Python script and its backup stay outside the repository; only the website
+source, built pages/styles and accompanying project documentation are committed.
+
+7. REVIEW THE CLOUDFLARE PREVIEW
+Sign into Cloudflare. Open Workers & Pages > bluzee-website > Deployments.
+Find the newest deployment for your fix branch, labelled Preview.
+Wait for its success status, then open that deployment's pages.dev URL.
+You can also use the Cloudflare check/preview link attached to the GitHub PR.
+Review SAP capabilities and Industries from the footer. Check them on a laptop
+and a phone. Also check News & Events, a long archived article, Home, About,
+product/service pages, Events, Testimonials and Contact.
+SAP should have a text/image introduction, a four-item delivery panel, two
+supporting images and a download panel. Industries should form a balanced grid,
+with one card per row on a phone. Photos must not look stretched.
+Check a brochure and the ERP guide download. Play a recording and the DealTailor
+film. If testing enquiries, submit deliberate labelled tests and confirm the
+recipient inboxes; the preview form is connected to the real Formspree endpoints.
+General enquiries use inbox@bluzee.xyz; DealTailor/Dimaq enquiries use ai@bluzee.xyz.
+A working local/preview layout does not certify future availability of R2,
+Formspree, external websites or a visitor's internet/DNS connection.
+
+8. CREATE AND MERGE THE PULL REQUEST WHEN THE PREVIEW LOOKS RIGHT
+In GitHub Desktop choose Preview Pull Request, then Create Pull Request.
+Alternatively, open the repository on GitHub while signed in, open Pull requests
+and choose New pull request.
+Base branch: main
+Compare branch: fix/layout-images-nov-2026 (or your actual repair branch)
+Title: Fix Bluzee image proportions and responsive layouts
+Suggested description:
+Restores gallery and archive styling; rebuilds SAP and Industries image layouts;
+prevents distorted images and cropped recording posters; improves phone headings
+and section links. Preserves page copy, brochures, media and enquiry routing.
+Validated 43 pages at four widths and checked 3,872 local references.
+
+Create the pull request. Wait for checks to pass and for no merge conflicts.
+After reviewing the preview, click Merge pull request, then Confirm merge.
+This is the step that triggers the official website update via main.
+If there are conflicts, stop and share the conflict message rather than selecting
+an arbitrary version. Do not merge an older, unrelated review branch.
+
+9. CONFIRM THE PRODUCTION DEPLOYMENT
+Return to Cloudflare > bluzee-website > Deployments.
+Wait for the new main deployment labelled Production to succeed.
+Open https://www.bluzee.xyz/ and press Ctrl+Shift+R for a fresh reload.
+Visit SAP capabilities and Industries again. Check mobile layout, a PDF,
+important media and the enquiry route. Check the deployed commit matches your
+new main merge. No DNS or domain changes are needed.
+In GitHub Desktop switch to main, Fetch origin, then Pull origin to keep your
+laptop copy aligned with the live version.
+
+KEEP THE EXISTING BUILD SETTINGS
+Project: bluzee-website
+Repository: mukundkg/bluzee-website
+Production branch: main
+Framework preset: None
+Build command: exit 0
+Build output directory: dist
+The dist folder must stay at the repository root. Its prepared files are deployed
+as-is; Cloudflare does not run the Python generator with these settings.
+Preview branch deployment must include your new branch; if no preview appears,
+check Settings > Build > Branch control before changing anything else.
+
+IF YOU NEED TO ROLL BACK AFTER PUBLISHING
+Cloudflare > Workers & Pages > bluzee-website > Deployments.
+Find the previous successful Production deployment. Open its three-dot menu and
+select Rollback to this deployment, then confirm. A preview is not a rollback
+target. This restores the deployed website but does not undo the GitHub merge.
+Then revert the repair PR through GitHub (review the revert PR before merging)
+or reconcile main before making future pushes, so a later deployment does not
+accidentally restore the unwanted changes. Keep both the full ZIP and the local
+original-file backup.
+
+FOR FUTURE EDITS / LOCAL PREVIEW
+Inside the full package, website/ is the complete project folder.
+For a local preview, open PowerShell in website/ and run:
+py -3 -m http.server 8000 --directory dist
+Open http://localhost:8000/ . Press Ctrl+C in PowerShell to stop the server.
+Do not double-click index.html: root-relative links require a local web server.
+This is a source/build backup with its included assets, PDFs and video fallback.
+It retains R2 media URLs; it is not a separate backup of the entire R2 bucket.
+
+Edit source before rebuilding. The layout repair lives in:
+content-source/redesign-2026/layout.css
+redesign_2026.py
+
+After source edits, rebuild from the project root:
+py -3 -m pip install -r requirements.txt
+py -3 build.py
+py -3 validate_redesign.py
+py -3 validate_launch.py
+py -3 validate_media.py
+node validate_enquiry.cjs
+
+Commit both changed source and rebuilt dist. Never delete dist before building:
+existing pictures/PDFs there are build inputs. Run build.py for a full build, not
+redesign_2026.py alone. The ready-to-deploy package requires no rebuild to use.
+
+Official references checked 28 November 2026:
+https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/creating-an-issue-or-pull-request-from-github-desktop
+https://developers.cloudflare.com/pages/configuration/git-integration/
+https://developers.cloudflare.com/pages/configuration/rollbacks/

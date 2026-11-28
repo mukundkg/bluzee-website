@@ -1,7 +1,14 @@
-# Bluzee website enhancement — 27 November 2026
+# Bluzee website — layout repair, 28 November 2026
 
-Review release. Nothing has been pushed to GitHub or published to www.bluzee.xyz.
-Start with the accompanying Bluzee_Website_Update_Guide.pdf.
+Review build based on GitHub main commit
+`37b0f863a45db93e76f92084a124613c0b3f3215`, which includes the November redesign
+and logo/leadership refinements. This repair has not been pushed or published.
+Start with `DEPLOYMENT_STEPS.txt`.
+
+This repair restores the omitted archive/gallery stylesheet, rebuilds the SAP
+and Industries layouts, keeps media proportional, preserves complete recording
+posters, and improves narrow-screen headings and section navigation. The
+approved page text and the actual media/document files are unchanged.
 
 ## What this contains
 
@@ -31,8 +38,8 @@ intentional test enquiries. No emails were sent during the automated checks.
 
 Use the existing GitHub bluzee-website repository. Back up main, create a review
 branch, apply the release, then push that branch to obtain a Cloudflare preview.
-Do not merge into main until the preview has been reviewed and the R2 video
-uploaded. Cloudflare settings remain: project bluzee-website, production main,
+Review the new preview before merging into main. Existing R2 media stays in
+place. Cloudflare settings remain: project bluzee-website, production main,
 framework None, build command exit 0, output dist. Keep dist at repository root.
 Python does not run on Cloudflare with this configuration: commit the rebuilt
 dist together with source edits. No domain, DNS, MX or email changes are needed.
@@ -52,7 +59,7 @@ dist are required build inputs: do not delete dist before building.
 - Six main page templates: content-source/redesign-2026/pages/*.html
 - Shared header/footer: content-source/redesign-2026/layout.html
 - Shared contact CTA: content-source/redesign-2026/partials/cta.html
-- Appearance: styles.css and refinements.css in that source directory
+- Appearance: styles.css, refinements.css and layout.css in that source directory
 - Interactions: main.js and enhancements.js in that source directory
 - Product/service copy: content.py, build.py and their original enhancement layers
 - Current leadership/vision records: content-source/leadership-vision-mission-guide.json
@@ -70,11 +77,10 @@ new approved resource. Never update hashes merely to silence an unexpected chang
 
 ## Video and contact configuration
 
-Upload Bluzee_DealTailor_Overview_Nov_2026.mp4 to the existing R2 bucket under
-Videos/. Target URL:
+The existing DealTailor overview uses the R2 object at:
 https://media.bluzee.xyz/Videos/Bluzee_DealTailor_Overview_Nov_2026.mp4
-The MP4 is H.264/AAC, 720p, 5:14 and about 20.3 MiB. It has not been uploaded by
-this task. Local and pages.dev previews use the included same-video fallback.
+The MP4 is H.264/AAC, 720p, 5:14 and about 20.3 MiB. This layout update does not
+replace or re-upload it. Local and pages.dev previews use the included fallback.
 The live domain selects R2, with fallback on a loading error.
 
 General form: mbgggrko -> inbox@bluzee.xyz
@@ -84,9 +90,10 @@ does not change the actual destination inbox.
 
 ## Scope of validation
 
-See validation/ in the release package. Offline enquiry simulations cover success,
-validation failures, timeouts, server errors and recovery; actual inbox delivery
-requires an intentional preview test. The live public site's content was compared
-with the recovered October backup, but the current private GitHub repository
-was not accessed. Review any newer repository edits before applying this release.
+See VALIDATION_REPORT.txt in the release package. Checks cover 43 pages, 3,872
+local references, 12 PDFs, 12 distinct offering hero images, media inventory and
+29 offline enquiry scenarios. Rendered layout checks covered 43 pages at four
+iframe viewport widths (320, 375, 768 and 1280 pixels), plus visual spot checks.
+No live enquiries were sent as part of this repair. The public GitHub main
+archive is the baseline; the updater stops if relevant files have newer edits.
 No complete R2 archive, credentials, Git history or private submissions are included.
