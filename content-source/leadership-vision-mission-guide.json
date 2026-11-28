@@ -37,33 +37,6 @@
       }
     },
     {
-      "name": "Dr. Tawfiq Al-Swailem",
-      "title": "Chairman",
-      "bio": null,
-      "bio_status": "No biography is published in the About page leadership card.",
-      "portrait_original_url": "https://static.wixstatic.com/media/0ae95f_32f360d32b6c46a7900780963ba20f86~mv2.jpg",
-      "portrait_rendered_url": "https://static.wixstatic.com/media/0ae95f_32f360d32b6c46a7900780963ba20f86~mv2.jpg/v1/fill/w_403,h_334,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Dr%20Tawfiq_Final_edited.jpg",
-      "portrait_original_alt": "Dr Tawfiq_Final_edited.jpg",
-      "portrait_local_path": "/workspace/scratch/a23a2b861946/website-research/update-oct24/tawfiq-al-swailem.jpg",
-      "profile_url": "https://www.linkedin.com/in/dr-tawfiq-alswailem-6a0935222/",
-      "source_url": "https://www.bluzee.xyz/about-us",
-      "web_ref": "turn29view0",
-      "source_component_id": "img_comp-mamctyhj__item-kel2ntrs",
-      "source_order": 2,
-      "portrait_dimensions": {
-        "width": 1980,
-        "height": 2048
-      },
-      "download": {
-        "url": "https://static.wixstatic.com/media/0ae95f_32f360d32b6c46a7900780963ba20f86~mv2.jpg",
-        "path": "/workspace/scratch/a23a2b861946/website-research/update-oct24/tawfiq-al-swailem.jpg",
-        "http_status": 200,
-        "content_type": "image/jpeg",
-        "bytes": 476344,
-        "sha256": "c633dcaf4621fe884f1231de6bab7e81d6683ba820d8887c9e966f88af6d8776"
-      }
-    },
-    {
       "name": "Ajun Franklin",
       "title": "Co-Founder & Partner",
       "bio": null,
@@ -142,33 +115,6 @@
         "content_type": "image/png",
         "bytes": 845161,
         "sha256": "2baef6aed694f719d3dd9d92534047859e66db86576678a17c2f9ccfc8056f7f"
-      }
-    },
-    {
-      "name": "Barry Fourie",
-      "title": "Non-Executive Advisor",
-      "bio": null,
-      "bio_status": "No biography is published in the About page leadership card.",
-      "portrait_original_url": "https://static.wixstatic.com/media/0ae95f_19d38fe602df4b3fb717a3a7ace15092~mv2.png",
-      "portrait_rendered_url": "https://static.wixstatic.com/media/0ae95f_19d38fe602df4b3fb717a3a7ace15092~mv2.png/v1/fill/w_403,h_334,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Barry.png",
-      "portrait_original_alt": "Barry.png",
-      "portrait_local_path": "/workspace/scratch/a23a2b861946/website-research/update-oct24/barry-fourie.png",
-      "profile_url": null,
-      "source_url": "https://www.bluzee.xyz/about-us",
-      "web_ref": "turn29view0",
-      "source_component_id": "img_comp-mamctyhj__item-93fda396-c72d-4a7e-a22e-145ff1a77223",
-      "source_order": 6,
-      "portrait_dimensions": {
-        "width": 605,
-        "height": 501
-      },
-      "download": {
-        "url": "https://static.wixstatic.com/media/0ae95f_19d38fe602df4b3fb717a3a7ace15092~mv2.png",
-        "path": "/workspace/scratch/a23a2b861946/website-research/update-oct24/barry-fourie.png",
-        "http_status": 200,
-        "content_type": "image/png",
-        "bytes": 376744,
-        "sha256": "6dae2ae10430d61cf2d2f8f9e1996851b3540c9861ae040af975843756b73deb"
       }
     },
     {

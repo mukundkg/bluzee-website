@@ -7,12 +7,12 @@ const root = __dirname;
 const html = fs.readFileSync(path.join(root, 'dist/contact/index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'dist/assets/enquiry.js'), 'utf8');
 const decode = s => s.replaceAll('&quot;', '"').replaceAll('&amp;', '&').replaceAll('&#x27;', "'");
-const config = JSON.parse(decode(html.match(/data-enquiry-config="([^"]+)"/)[1]));
+const config = JSON.parse(decode(html.match(/data-enquiry-config=(["'])([\s\S]*?)\1/)[2]));
 const options = [...html.matchAll(/<option(?: value="([^"]*)")?>([^<]*)<\/option>/g)].map(x => ({value:decode(x[1] ?? x[2])}));
 assert.equal(config.general.endpoint, 'https://formspree.io/f/mbgggrko');
 assert.equal(config.ai.endpoint, 'https://formspree.io/f/mjyyyboo');
 assert(!html.includes('Nothing is sent from this concept'));
-assert(html.includes('../enquiry-privacy/index.html'));
+assert(html.includes('/enquiry-privacy/index.html'));
 
 function fixture({query='', response={ok:true,status:200,body:{ok:true}}, reject=false, hold=false}={}) {
   class Element {

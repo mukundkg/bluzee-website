@@ -42,7 +42,7 @@ def poster(key, title, u):
     if key == 'adheena':
         return '<div class="participant-placeholder" aria-hidden="true"><span class="participant-initial">A</span><span class="participant-name">Adheena</span><span class="participant-caption">PARTICIPANT PERSPECTIVE</span></div>'
     asset = 'assets/leadership/barry-fourie.webp' if key == 'barry-interview' else 'assets/proof-' + key + '.webp'
-    alt = 'Barry Fourie, Bluzee advisor' if key == 'barry-interview' else title
+    alt = 'Barry Fourie in an archived conversation' if key == 'barry-interview' else title
     return f'<img src="{u(asset)}" alt="{escape(alt)}" loading="lazy" decoding="async">'
 
 
