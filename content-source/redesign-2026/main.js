@@ -493,7 +493,29 @@ void main(){vec2 c=gl_PointCoord-0.5;float r=length(c);if(r>0.5)discard;float k=
     (function t() { o.x += (o.tx - o.x) * .04; o.y += (o.ty - o.y) * .04; place(); if (!motionOff) requestAnimationFrame(t); })();
   }
   const wm = $('#wordmark');
-  $('#footer').addEventListener('pointermove', e => { const r = wm.getBoundingClientRect(); wm.style.setProperty('--wx', (e.clientX - r.left) + 'px'); wm.style.setProperty('--wy', (e.clientY - r.top) + 'px'); });
+  if (wm) {
+    let wmFrame = 0, wmPoint = null;
+    const clearWordmark = () => {
+      cancelAnimationFrame(wmFrame); wmFrame = 0; wmPoint = null;
+      wm.style.setProperty('--wm-light', '0');
+    };
+    wm.addEventListener('pointermove', e => {
+      if (motionOff) return;
+      wmPoint = { x: e.clientX, y: e.clientY };
+      if (wmFrame) return;
+      wmFrame = requestAnimationFrame(() => {
+        wmFrame = 0;
+        if (!wmPoint || motionOff) return;
+        const r = wm.getBoundingClientRect();
+        wm.style.setProperty('--wx', (wmPoint.x - r.left) + 'px');
+        wm.style.setProperty('--wy', (wmPoint.y - r.top) + 'px');
+        wm.style.setProperty('--wm-light', '1');
+      });
+    });
+    wm.addEventListener('pointerleave', clearWordmark);
+    wm.addEventListener('pointercancel', clearWordmark);
+    wm.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clearWordmark(); });
+  }
 
   /* ---------- Accordion (About: full vision) ---------- */
   $$('.acc').forEach(b => {
@@ -509,6 +531,14 @@ void main(){vec2 c=gl_PointCoord-0.5;float r=length(c);if(r>0.5)discard;float k=
   });
 
   /* ---------- Portraits drift against the pointer ---------- */
+  $$('button.ph[data-portrait]').forEach(button => {
+    const name = $('img', button).alt;
+    button.addEventListener('click', () => {
+      const selected = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-label', (selected ? 'Deselect colour portrait of ' : 'Show colour portrait of ') + name);
+    });
+  });
   if (fine) $$('.person').forEach(c => {
     const ph = $('.ph', c);
     c.addEventListener('pointermove', e => {

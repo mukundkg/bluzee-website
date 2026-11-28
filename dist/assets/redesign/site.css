@@ -818,9 +818,16 @@ h2,h3{font-family:'Space Grotesk',sans-serif}
 .curtain{transition:transform .3s cubic-bezier(.76,0,.24,1)!important}
 .cursor .ring{border-color:#8fbaff77}.cursor .dot{background:var(--red);width:5px;height:5px}
 .cursor{pointer-events:none;z-index:250}
-.leaders{grid-template-columns:1.25fr 1fr;max-width:1050px}
+.leaders{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1050px;align-items:stretch}
 .advisors{grid-template-columns:repeat(3,minmax(0,1fr))}
-.person .ph img{filter:none}
+.leaders .person{display:flex;flex-direction:column;min-width:0}
+.leaders .pinfo{flex:1}
+.person button.ph{display:block;width:100%;padding:0;border:0;flex:none;text-align:inherit;touch-action:manipulation}
+.person button.ph::after{pointer-events:none}
+.person button.ph:focus-visible{outline:3px solid #b6ddff;outline-offset:-6px;border-radius:24px}
+.person .ph img{filter:grayscale(1) brightness(.9) contrast(1.04)}
+.person:hover .ph img,.person:focus-within .ph img,.person .ph[aria-pressed=true] img{filter:grayscale(0) brightness(1) contrast(1)}
+.person .ph[aria-pressed=true] img{--s:1.04}
 .person.sm .ph{aspect-ratio:1/1.08}
 .vm-card{background:linear-gradient(145deg,#132c50,#081429)}
 .vm-card:last-child{background:radial-gradient(ellipse at 90% 0%,#871f3f44,transparent 70%),linear-gradient(145deg,#102343,#071226)}
@@ -874,7 +881,16 @@ h2,h3{font-family:'Space Grotesk',sans-serif}
 #legacy-content .phase-card:hover,#legacy-content .feature-card:hover{transform:translateY(-5px);border-color:#76b7ff}
 #legacy-content [hidden]{display:none!important}
 .footer{background:linear-gradient(160deg,#0b1b36,#030815)}
-.wordmark{background:linear-gradient(100deg,#5e8ac155,#b1ccf188,#e82d4e77);background-clip:text;-webkit-background-clip:text;color:transparent}
+/* Use the genuine logo silhouette, including its segmented red U. */
+.wordmark{width:100%;aspect-ratio:1116/222;font:inherit;line-height:0;letter-spacing:normal;white-space:normal;background:none;-webkit-text-stroke:0;isolation:isolate;--wx:50%;--wy:50%;--wm-light:0}
+.wordmark>img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.wordmark-base{filter:brightness(0) invert(1);opacity:.28}
+.wordmark .wordmark-u{position:absolute;inset:0;clip-path:inset(0 49.8% 0 34.5%)}
+.wordmark-light,.wordmark-u-light{position:absolute;inset:0;pointer-events:none;-webkit-mask:url('../bluzee-logo.png') center/contain no-repeat;mask:url('../bluzee-logo.png') center/contain no-repeat;opacity:var(--wm-light);transition:opacity .35s ease}
+.wordmark-light{background:radial-gradient(ellipse 290px 230px at var(--wx) var(--wy),#effaff 0%,#95cfff 26%,#4d92e8aa 52%,transparent 100%)}
+.wordmark-u-light{clip-path:inset(0 49.8% 0 34.5%);background:radial-gradient(ellipse 240px 220px at var(--wx) var(--wy),#ff684f 0%,#ff3548 34%,transparent 100%)}
+.motion-off .wordmark-light,.motion-off .wordmark-u-light{display:none}
+@supports not ((mask-image:url('../bluzee-logo.png')) or (-webkit-mask-image:url('../bluzee-logo.png'))){.wordmark-light,.wordmark-u-light{display:none}}
 .footer .legal{padding-bottom:80px}
 .no-js .hero-in,.no-js .reveal,.no-js .reveal-up{opacity:1!important;transform:none!important}
 .no-js .mnav{display:none}.no-js .nav-cta .burger{display:none}
