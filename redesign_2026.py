@@ -133,6 +133,7 @@ def finalise():
     (assets/'site.css').write_text((SOURCE/'styles.css').read_text()+'\n'+(SOURCE/'refinements.css').read_text())
     (assets/'site.js').write_text((SOURCE/'main.js').read_text()+'\n'+(SOURCE/'enhancements.js').read_text())
     shutil.copy2(SOURCE/'layout.css',assets/'layout.css')
+    shutil.copy2(SOURCE/'legal.css',assets/'legal.css')
     scoped_css()
     mapping={'index.html':'home','about/index.html':'about','offerings/index.html':'offerings','events/index.html':'events','testimonials/index.html':'testimonials','contact/index.html':'contact'}
     layout=(SOURCE/'layout.html').read_text()
@@ -152,11 +153,16 @@ def finalise():
             # Anchor compatibility with links already distributed from the existing website.
             if key=='about':body=body.replace('id="purpose"','id="purpose"',1)
         else:key='offerings' if rel.startswith(('products/','services/')) else '';body=legacy_main(original,rel)
+        policy_page=rel in {'privacy-policy/index.html','dealtailor-terms/index.html','data-deletion/index.html'}
+        if policy_page:body=body.replace('class="phero detail-hero"','class="phero detail-hero policy-hero"',1)
         html=layout.replace('{{title}}',escape(title)).replace('{{desc}}',escape(desc,quote=True)).replace('{{seo}}','\n'.join(seo)).replace('{{main}}',body).replace('{{label}}',mapping.get(rel,'Bluzee').title())
         html=html.replace('</head>','<link rel="stylesheet" href="/assets/redesign/legacy.css">\n</head>') if rel not in mapping else html
         html=html.replace('</head>','<link rel="stylesheet" href="/assets/redesign/layout.css">\n</head>')
+        if policy_page:html=html.replace('</head>','<link rel="stylesheet" href="/assets/redesign/legal.css">\n</head>')
         if rel=='contact/index.html':html=html.replace('</body>','<script src="/assets/enquiry.js" defer></script></body>')
         soup=BeautifulSoup(html,'html.parser')
+        # Keep the actual Meta app display name exact, without brand-decoration suffixes.
+        for app_name in soup.select('[data-meta-app]'):app_name.string='DealTailor'
         for a in soup.select('[data-nav]'):
             if a['data-nav']==key:a['aria-current']='page'
         # Consistent shared buttons and no arrow-only text in buttons.

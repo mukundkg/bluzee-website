@@ -1,0 +1,41 @@
+/* Readable legal pages; scoped to avoid changing existing marketing layouts. */
+.policy-hero.detail-hero:not(:has(.phero-bg)){min-height:0}
+.policy-hero.detail-hero:not(:has(.phero-bg)) .phero-in{padding-block:156px 58px}
+.policy-hero h1{font-size:clamp(2.4rem,5.2vw,5.1rem);max-width:1050px;line-height:1.08}
+.policy-hero .lede{max-width:740px;font-size:1.1rem;line-height:1.7}
+#legacy-content .legal-document{font-size:1.0625rem;line-height:1.8;overflow-wrap:anywhere}
+#legacy-content .legal-document h2,#legacy-content .legal-document h3{scroll-margin-top:120px}
+#legacy-content .legal-document h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.2;margin-top:3rem}
+#legacy-content .legal-document h3{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.35;color:#17364c}
+#legacy-content .legal-document p,#legacy-content .legal-document li{color:#29445b}
+#legacy-content .legal-document ol,#legacy-content .legal-document ul{padding-left:1.4rem}
+#legacy-content .legal-document li{padding-left:.15rem;margin-block:.7rem}
+#legacy-content .legal-document .policy-updated{font-size:.9375rem;color:#74172f;font-weight:700;margin-bottom:1.3rem}
+#legacy-content .legal-document .policy-related{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem;margin-bottom:2rem;font-size:1rem}
+#legacy-content .legal-document .policy-related a{font-weight:650;color:#164775}
+#legacy-content .legal-document .policy-summary{font-size:1.125rem;line-height:1.8}
+#legacy-content .legal-document .policy-contents{background:#e1edf5;border:1px solid #b8cddd;border-radius:14px;padding:1.4rem 1.6rem;margin:2rem 0;color:#17364c}
+#legacy-content .legal-document .policy-contents ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.5rem;list-style:none;padding:0;margin:.85rem 0 0}
+#legacy-content .legal-document .policy-contents li{margin:0;padding:0}
+#legacy-content .legal-document .policy-contents a{font-size:1rem;display:inline-block;padding:.35rem 0}
+#legacy-content .legal-document .policy-callout{border-left:4px solid #941f3c;background:#e1edf5;padding:1.5rem;margin:2rem 0;border-radius:0 12px 12px 0}
+#legacy-content .legal-document .policy-callout>strong{font-size:1.2rem;color:#17364c}
+#legacy-content .legal-document .policy-callout p{margin-top:.8rem;margin-bottom:0}
+#legacy-content .legal-document a:focus-visible{outline:3px solid #135e9a;outline-offset:4px;border-radius:2px}
+@media(max-width:600px){
+ .policy-hero.detail-hero:not(:has(.phero-bg)) .phero-in{padding-block:138px 42px}
+ .policy-hero h1{font-size:clamp(2rem,8vw,3.1rem)}
+ #legacy-content .legal-document{font-size:1rem}
+ #legacy-content .legal-document .policy-contents{padding:1.15rem}
+ #legacy-content .legal-document .policy-contents ul{grid-template-columns:1fr}
+ #legacy-content .legal-document .policy-callout{padding:1.15rem}
+}
+@media print{
+ header,footer,.loader,.cursor,.float,.policy-related,.policy-contents,.cta,canvas{display:none!important}
+ .policy-hero.detail-hero .phero-in{padding:0!important}
+ .policy-hero{background:white!important;color:#102b4b!important}
+ .policy-hero h1,.policy-hero .lede{color:#102b4b!important}
+ #legacy-content .section{padding-block:1rem!important}
+ #legacy-content .legal-document{font-size:11pt;line-height:1.5}
+ #legacy-content .legal-document h2,#legacy-content .legal-document h3{break-after:avoid}
+}
