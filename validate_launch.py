@@ -41,7 +41,8 @@ for source,target in aliases.items():
  elif t.fragment and t.fragment not in parse(dest.read_text()).ids:issues.append('Redirect anchor missing: '+target)
 sitemap=ET.parse(DIST/'sitemap.xml')
 locs=[x.text for x in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-if len(locs)!=41 or len(locs)!=len(set(locs)):issues.append('Sitemap count/duplicates')
+expected_locs={'https://www.bluzee.xyz'+('/' if p.relative_to(DIST).as_posix()=='index.html' else '/'+p.relative_to(DIST).as_posix().removesuffix('index.html')) for p in pages if p.relative_to(DIST).as_posix() not in {'404.html','design-notes/index.html'}}
+if set(locs)!=expected_locs or len(locs)!=len(set(locs)):issues.append('Sitemap routes/duplicates')
 headers=(DIST/'_headers').read_text()
 assert 'https://:project.pages.dev/*' in headers and 'https://:version.:project.pages.dev/*' in headers
 assert (DIST/'404.html').exists()
