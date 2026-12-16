@@ -16,6 +16,7 @@ ALIASES={
  '/post/bluzee-erp-experience-hub-inauguration-22nd-may-2025':'/events/#erp-hub-launch',
  '/_files/ugd/0ae95f_60106f199a8d4a958d1ccda3b803c8d8.pdf':'/resources/Bluzee_ERP_Implementation_Methodology_Guide_July_2024.pdf',
  '/_files/ugd/933a8b_3b8a6118ca3b4a99b09c5c9748f97139.pdf':'/resources/Bluzee_SAP_Capability_Snapshot.pdf',
+ '/brochures/Bluzee_DealTailor_Private_AI_Lead_Conversion_Agent.pdf':'/brochures/Bluzee_DealTailor_Intelligent_Marketing_and_Sales_Platform.pdf',
  '/design-notes':'/about/',
 }
 
